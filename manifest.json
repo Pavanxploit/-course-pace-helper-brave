@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Course Pace Helper",
+  "version": "1.0.0",
+  "description": "Study-focused video speed, Picture-in-Picture, bookmarks, and notes for Coursera pages.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://coursera.org/*",
+    "https://www.coursera.org/*",
+    "https://*.coursera.org/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://coursera.org/*",
+        "https://www.coursera.org/*",
+        "https://*.coursera.org/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Course Pace Helper",
+    "default_popup": "src/popup.html"
+  }
+}

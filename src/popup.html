@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Course Pace Helper</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <h1>Course Pace</h1>
+          <p id="pageStatus">Checking this tab...</p>
+        </div>
+      </header>
+
+      <section class="section">
+        <label class="label" for="speedInput">Playback speed</label>
+        <div class="speed-line">
+          <input id="speedInput" type="number" min="0.25" max="16" step="0.05">
+          <input id="speedRange" type="range" min="0.25" max="16" step="0.05">
+        </div>
+        <div class="preset-grid">
+          <button type="button" data-rate="1">1x</button>
+          <button type="button" data-rate="2">2x</button>
+          <button type="button" data-rate="4">4x</button>
+          <button type="button" data-rate="8">8x</button>
+          <button type="button" data-rate="12">12x</button>
+          <button type="button" data-rate="16">16x</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="control-grid">
+          <button id="backButton" type="button">-10s</button>
+          <button id="playButton" type="button">Play</button>
+          <button id="forwardButton" type="button">+10s</button>
+          <button id="pipButton" type="button">PiP</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="status-line">
+          <span id="completeBadge" class="badge">Waiting</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <p id="timingText" class="stat">Open a video to track progress.</p>
+      </section>
+
+      <section class="section">
+        <label class="toggle">
+          <input id="autoApply" type="checkbox">
+          <span>Auto-apply speed on videos</span>
+        </label>
+        <label class="toggle">
+          <input id="showPanel" type="checkbox">
+          <span>Show floating panel</span>
+        </label>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <label class="label" for="notes">Local notes</label>
+          <button id="bookmarkButton" class="subtle" type="button">Bookmark</button>
+        </div>
+        <textarea id="notes" rows="5" placeholder="Course notes for this page"></textarea>
+        <div id="bookmarkList" class="bookmark-list"></div>
+      </section>
+
+      <p class="fine-print">This extension stores notes locally and does not submit answers, skip quizzes, or mark Coursera items complete.</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

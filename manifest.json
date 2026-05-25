@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Course Pace Helper",
+  "version": "2.0.0",
+  "description": "Study-focused video speed, PiP, bookmarks, notes, and AI-powered quiz assistance for Coursera pages.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://coursera.org/*",
+    "https://www.coursera.org/*",
+    "https://*.coursera.org/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://coursera.org/*",
+        "https://www.coursera.org/*",
+        "https://*.coursera.org/*"
+      ],
+      "js": [
+        "src/content.js",
+        "src/quiz-ai.js"
+      ],
+      "css": [
+        "src/content.css",
+        "src/quiz-ai.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Course Pace Helper",
+    "default_popup": "src/popup.html"
+  }
+}
